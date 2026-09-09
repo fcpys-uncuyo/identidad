@@ -12,11 +12,12 @@ Este repositorio reúne una versión web ordenada del núcleo común de TRAMA y 
 - `nucleo-trama.md`: fuente alternativa en Markdown y texto plano.
 - `trama-core.json`: criterios estructurados para futuras integraciones.
 - `TRAMA-kit-v1.pdf`: manual visual con fundamentos y ejemplos.
+- [Repositorio oficial de identidades institucionales](https://drive.google.com/drive/folders/1sdCgvyYN0S-Xd44sX1SNtM5150mdYhqA?usp=drive_link): fuente obligatoria de logotipos y recursos visuales; debe consultarse nuevamente antes de cada pieza.
 
 La versión web está preparada para publicarse con GitHub Pages desde la rama `main` y la carpeta raíz.
 
 ## Uso desde un prompt
 
-> Antes de producir una pieza para la FCPyS UNCuyo, consultá y aplicá el núcleo común de TRAMA disponible en https://fcpys-uncuyo.github.io/identidad/nucleo-trama.html. Si tu herramienta no puede recuperar esa página, intentá https://raw.githubusercontent.com/fcpys-uncuyo/identidad/main/nucleo-trama.md. Si ninguna fuente es accesible, informalo y tratá el resultado como borrador pendiente de validación TRAMA. No inventes datos, rostros, edificios ni logotipos.
+> Antes de producir cada pieza nueva para la FCPyS UNCuyo, consultá y aplicá el núcleo vigente de TRAMA en https://fcpys-uncuyo.github.io/identidad/trama-latest.txt y revisá nuevamente el repositorio oficial de identidades institucionales en https://drive.google.com/drive/folders/1sdCgvyYN0S-Xd44sX1SNtM5150mdYhqA?usp=drive_link. Elegí únicamente los archivos oficiales correspondientes e indicá cuáles usaste. Si no podés acceder al Drive o la identidad es ambigua, pedí los archivos exactos y no des la pieza por lista. No inventes, redibujes, reconstruyas ni sustituyas logotipos.
 
 Versión 1 · Septiembre de 2026.

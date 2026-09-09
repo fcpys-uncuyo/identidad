@@ -12,5 +12,8 @@ Fuentes públicas:
 - Reglas estructuradas: https://fcpys-uncuyo.github.io/identidad/trama-core.json
 - Markdown: https://fcpys-uncuyo.github.io/identidad/nucleo-trama.md
 - Prompt maestro autocontenido: https://fcpys-uncuyo.github.io/identidad/prompt-maestro-trama.md
+- Repositorio oficial de identidades: https://drive.google.com/drive/folders/1sdCgvyYN0S-Xd44sX1SNtM5150mdYhqA?usp=drive_link
 
 Regla de uso: consultar la fuente vigente cuando exista acceso web. Si la herramienta no tiene acceso a internet, utilizar el prompt maestro autocontenido y declarar que la actualización remota no fue verificada.
+
+Regla de identidades: antes de cada pieza nueva, consultar el repositorio oficial de Drive. Si no es accesible, solicitar los archivos exactos y no inventar ni reconstruir logos o identidades.

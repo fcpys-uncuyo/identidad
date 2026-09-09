@@ -7,7 +7,7 @@
   "principles": ["reconocible", "flexible", "accesible", "situado", "cooperativo", "revisable"],
   "canvas": { "width": 1080, "height": 1350, "ratio": "4:5", "columns": 12, "margin": 72, "gutter": 24, "spacingUnit": 12, "institutionalFooter": 120 },
   "colors": { "navy": "#1D2C43", "orange": "#FF8233", "uncuyoBlue": "#004AAD", "turquoise": "#0BB7BB", "ochre": "#C26500", "yellow": "#FFE177", "white": "#FFFFFF", "softBlack": "#0D0D0F" },
-  "typography": { "title": "Montserrat ExtraBold", "subtitle": "Montserrat Semibold", "body": "Montserrat Regular", "denseInformation": "Roboto Condensed", "editorialAccent": "Lora", "minimumBodyPx": 30, "maximumFamiliesPerPiece": 2 },
+  "typography": { "title": "Bitter ExtraBold", "heading": "Bitter Bold", "subtitle": "Montserrat Semibold", "body": "Montserrat Regular", "denseInformation": "Roboto Condensed", "editorialAccent": "Lora", "primaryFamilies": ["Bitter", "Montserrat"], "minimumBodyPx": 30, "maximumFamiliesPerPiece": 2 },
   "layoutFamilies": { "A": "portada fotográfica", "B": "placa informativa", "C": "secuencia numerada", "D": "agenda o cronograma" },
   "carouselSequence": ["portada", "orientación", "desarrollo", "datos", "acción"],
   "imageRules": {

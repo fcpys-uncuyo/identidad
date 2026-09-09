@@ -2,8 +2,9 @@
 
 Sistema visual y editorial de la Facultad de Ciencias Políticas y Sociales de la Universidad Nacional de Cuyo.
 
-Este repositorio reúne una versión web ordenada del núcleo común de TRAMA y tres recursos complementarios:
+Este repositorio reúne una versión web ordenada del núcleo común de TRAMA y cuatro recursos complementarios:
 
+- `prompt-operativo-trama.md`: prompt completo para producir piezas institucionales con sus restricciones y controles.
 - `nucleo-trama.md`: fuente legible por personas y asistentes con inteligencia artificial.
 - `trama-core.json`: criterios estructurados para futuras integraciones.
 - `TRAMA-kit-v1.pdf`: manual visual con fundamentos y ejemplos.

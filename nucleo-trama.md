@@ -30,16 +30,16 @@ Aplicar la proporción 70/20/10: 70 por ciento color dominante, 20 por ciento ne
 
 ## Tipografía
 
-Los PNG de referencia no conservan nombres de fuente. El sistema adopta equivalencias funcionales disponibles en Canva:
+Los PNG de referencia no conservan nombres de fuente. El sistema adopta las siguientes familias disponibles en Canva:
 
-- Títulos: Montserrat ExtraBold, 72 a 104 px.
-- Títulos interiores: Montserrat Bold, 56 a 72 px.
+- Títulos principales: Bitter ExtraBold, 72 a 104 px.
+- Títulos interiores y encabezados: Bitter Bold o SemiBold, 56 a 72 px.
 - Antetítulos: Montserrat Bold, 26 a 32 px.
 - Cuerpo: Montserrat Regular o Semibold, 34 a 42 px. Mínimo absoluto: 30 px.
 - Información densa: Roboto Condensed, 30 a 42 px.
 - Voz editorial puntual: Lora.
 
-Usar como máximo dos familias por pieza. Si el contenido no entra, dividirlo en otra placa; no reducir el cuerpo por debajo del mínimo.
+Bitter aporta la voz institucional de los títulos; Montserrat organiza la información y los datos. Roboto Condensed y Lora son recursos excepcionales, no sustitutos de las dos familias principales. Usar como máximo dos familias por pieza. Si el contenido no entra, dividirlo en otra placa; no reducir el cuerpo por debajo del mínimo.
 
 ## Grilla 4:5
 

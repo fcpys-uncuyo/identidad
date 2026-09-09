@@ -64,6 +64,16 @@ Recorrido de carrusel: portada, orientación, desarrollo, datos y acción. Mante
 
 Usar fotografía real y situada, edificios reconocibles cuando corresponda, recortes nítidos, collage material, blanco y negro para memoria o archivo y personas en acción o conversación. Evitar desenfoque, halos, edificios genéricos, rostros artificiales, imágenes decorativas sin relación, recortes blandos y logotipos generados.
 
+### Proporción y ubicación
+
+Cuando una pieza incorpore imagen, reservarle como regla base **un tercio del área útil**, sin contar el zócalo institucional. Puede resolverse como franja superior o inferior, columna lateral o masa visual equivalente dentro de un collage. La imagen debe conservar presencia y legibilidad; no usarla como miniatura ni como adorno residual.
+
+- **Portada fotográfica:** la imagen puede ocupar entre dos tercios y la totalidad del área útil, siempre que el texto mantenga contraste.
+- **Placa informativa:** usar un tercio para imagen y dos tercios para información como distribución de referencia.
+- **Secuencia o agenda:** la imagen puede omitirse cuando no aporte información. Si se incorpora, debe respetar el tercio mínimo o reservarse para una placa específica.
+
+El tercio define ocupación visual, no obliga a recortar siempre en un rectángulo rígido. Los recortes, superposiciones y collages pueden atravesar la división si mantienen una masa de imagen equivalente y no invaden el zócalo ni comprometen la lectura.
+
 ## Recursos gráficos
 
 Rótulos de papel blanco con azul para títulos breves, con inclinación máxima de tres grados. Flechas para orientar recorridos. Bordes irregulares o papel rasgado sin perder nitidez. Garabatos solo para subrayar o conectar. Números grandes para pasos. Tramas de puntos como recurso secundario. No combinar todos los recursos en una misma pieza.

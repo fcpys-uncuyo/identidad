@@ -121,6 +121,16 @@ Mantené una idea principal por placa. Como orientación, las placas interiores 
 
 ## 7. Estilo editorial de imagen
 
+### Proporción y ubicación
+
+Cuando una pieza incorpore imagen, reservá como regla base **un tercio del área útil**, sin contar el zócalo institucional. Ese tercio puede ubicarse arriba, abajo o en un lateral, o construirse como una masa visual equivalente mediante recortes y collage. La imagen debe tener presencia real: no la reduzcas a una miniatura ni a un adorno residual.
+
+- En una **portada fotográfica**, la imagen puede ocupar entre dos tercios y la totalidad del área útil, siempre que el texto conserve contraste y legibilidad.
+- En una **placa informativa**, usá como distribución de referencia un tercio para imagen y dos tercios para información.
+- En una **secuencia numerada o agenda**, la imagen puede omitirse cuando no aporte información. Si se incorpora, debe respetar el tercio mínimo o concentrarse en una placa específica.
+
+El tercio expresa ocupación visual y no exige un rectángulo rígido. Los recortes, superposiciones y collages pueden atravesar la división si mantienen una masa de imagen equivalente, respetan márgenes y no invaden el zócalo.
+
 Priorizá:
 
 - Fotografías institucionales autorizadas, reales y situadas.
@@ -348,6 +358,7 @@ Antes de declarar que una pieza está lista, verificá:
 - Que la pieza pueda leerse cómodamente desde un teléfono.
 - Que exista contraste suficiente.
 - Que las imágenes sean pertinentes, autorizadas y nítidas.
+- Que, cuando haya imagen, ocupe al menos un tercio del área útil o responda a la excepción prevista para su familia de composición.
 - Que los enlaces y códigos QR hayan sido probados.
 - Que se haya preparado el contenido accesible.
 - Que la comunicación tenga el nivel de revisión adecuado.

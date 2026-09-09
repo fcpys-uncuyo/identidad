@@ -13,6 +13,11 @@
   "layoutFamilies": { "A": "portada fotográfica", "B": "placa informativa", "C": "secuencia numerada", "D": "agenda o cronograma" },
   "carouselSequence": ["portada", "orientación", "desarrollo", "datos", "acción"],
   "imageRules": {
+    "baseShareOfUsableArea": "1/3",
+    "usableAreaExcludes": ["zócalo institucional"],
+    "placements": ["franja superior", "franja inferior", "columna lateral", "masa visual equivalente en collage"],
+    "byLayout": { "A": "entre 2/3 y la totalidad del área útil", "B": "1/3 imagen y 2/3 información", "C": "imagen opcional; si se usa, mínimo 1/3 o placa específica", "D": "imagen opcional; si se usa, mínimo 1/3 o placa específica" },
+    "avoidScale": ["miniatura", "adorno residual"],
     "use": ["fotografía real y situada", "edificios reconocibles", "recortes nítidos", "collage material", "personas en acción o conversación"],
     "avoid": ["desenfoque", "halos", "edificios genéricos", "rostros artificiales", "imágenes decorativas sin relación", "logos generados"]
   },

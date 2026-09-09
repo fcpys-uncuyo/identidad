@@ -1,0 +1,16 @@
+# TRAMA · FCPyS UNCuyo
+
+Núcleo común de comunicación institucional para flyers, carruseles y piezas digitales.
+
+Versión vigente declarada: 1.0
+Actualización: septiembre de 2026
+
+Fuentes públicas:
+
+- Texto plano vigente: https://fcpys-uncuyo.github.io/identidad/trama-latest.txt
+- HTML semántico: https://fcpys-uncuyo.github.io/identidad/nucleo-trama.html
+- Reglas estructuradas: https://fcpys-uncuyo.github.io/identidad/trama-core.json
+- Markdown: https://fcpys-uncuyo.github.io/identidad/nucleo-trama.md
+- Prompt maestro autocontenido: https://fcpys-uncuyo.github.io/identidad/prompt-maestro-trama.md
+
+Regla de uso: consultar la fuente vigente cuando exista acceso web. Si la herramienta no tiene acceso a internet, utilizar el prompt maestro autocontenido y declarar que la actualización remota no fue verificada.

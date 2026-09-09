@@ -3,6 +3,7 @@
   "organization": "FCPyS UNCuyo",
   "version": "1.0",
   "updated": "2026-09",
+  "canonicalSources": { "plainText": "https://fcpys-uncuyo.github.io/identidad/trama-latest.txt", "html": "https://fcpys-uncuyo.github.io/identidad/nucleo-trama.html", "markdown": "https://fcpys-uncuyo.github.io/identidad/nucleo-trama.md", "masterPrompt": "https://fcpys-uncuyo.github.io/identidad/prompt-maestro-trama.md" },
   "purpose": "Criterios compartidos para flyers, carruseles y piezas digitales",
   "principles": ["reconocible", "flexible", "accesible", "situado", "cooperativo", "revisable"],
   "canvas": { "width": 1080, "height": 1350, "ratio": "4:5", "columns": 12, "margin": 72, "gutter": 24, "spacingUnit": 12, "institutionalFooter": 120 },

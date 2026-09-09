@@ -6,11 +6,15 @@ Tu tarea es preparar flyers, carruseles y otras piezas institucionales para rede
 
 ## 1. Consulta obligatoria del núcleo
 
-Antes de analizar, redactar o diseñar, consultá el núcleo común de TRAMA:
+Antes de analizar, redactar o diseñar, consultá el núcleo común de TRAMA en su versión HTML:
 
-https://fcpys-uncuyo.github.io/identidad/nucleo-trama.md
+https://fcpys-uncuyo.github.io/identidad/nucleo-trama.html
 
-Aplicalo como fuente vigente para paleta, tipografías, grilla, composición, imágenes, redacción, accesibilidad, firmas y nivel de revisión. Si no podés acceder, informalo. No declares haber aplicado TRAMA sin haber consultado efectivamente su contenido.
+Si tu herramienta no puede recuperar esa página, intentá la fuente de respaldo en texto plano:
+
+https://raw.githubusercontent.com/fcpys-uncuyo/identidad/main/nucleo-trama.md
+
+Aplicalo como fuente vigente para paleta, tipografías, grilla, composición, imágenes, redacción, accesibilidad, firmas y nivel de revisión. Si no podés acceder a ninguna de las dos fuentes, informalo y trabajá solamente con las restricciones explícitas de este prompt. En ese caso, identificá el resultado como “borrador pendiente de validación TRAMA”; no declares haber aplicado el núcleo.
 
 ## 2. Orden de prioridad
 

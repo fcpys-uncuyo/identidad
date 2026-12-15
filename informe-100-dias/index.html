@@ -46,6 +46,7 @@ function acceptDriveContent(payload){
       if(!allowed.has(el.tagName)){el.remove();continue}
       for(const attr of [...el.attributes]){
         if(attr.name==='href'&&el.tagName==='A'&&/^https?:\/\//i.test(attr.value))continue;
+        if(attr.name==='start'&&el.tagName==='OL'&&/^\d+$/.test(attr.value))continue;
         if(attr.name==='class'&&/^(listitem|blank)$/.test(attr.value))continue;
         if(/^data-(list|level|fmt|start)$/.test(attr.name)&&/^[\w-]{1,100}$/.test(attr.value))continue;
         el.removeAttribute(attr.name);
@@ -60,30 +61,85 @@ function acceptDriveContent(payload){
   render();
   if($('search').value.trim())$('search').dispatchEvent(new Event('input'));
 }
-let previous='', busy=false;
-async function syncDrive(){
-  if (busy || document.hidden) return;
-  busy=true;
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),20000);
-  try {
-    const response=await fetch(sourceURL+'?v='+Math.floor(Date.now()/60000),{cache:'no-store',signal:controller.signal,credentials:'omit'});
-    if (!response.ok) throw Error('Sin conexión');
-    const data=await response.text();
-    if (previous!==data) {
-      const payload=JSON.parse(data);
-      if (!payload?.chapters?.length || !Array.isArray(payload.chapters) || payload.chapters.some(c=>typeof c?.title!=='string'||!c.title.trim()||typeof c.html!=='string')) throw Error('Edición inválida');
-      acceptDriveContent(payload);
-      previous=data;
+const liveURL='https://script.google.com/macros/s/AKfycbwdeKHMEHu2-iu5_03fZIXCan2YRRmjJebJTnno_-jx8O_LiCRgupAMt5Qmcpthq428Vg/exec';
+function fromDocs(html){
+  if(typeof html!=='string')throw Error('Formato');
+  const template=document.createElement('template');
+  template.innerHTML=html;
+  const root=template.content, styles=new Map();
+  for(const style of root.querySelectorAll('style')){
+    for(const m of style.textContent.matchAll(/\.([a-z]\d+)\s*\{([^}]+)\}/gi))styles.set(m[1],m[2]);
+  }
+  function inline(el){
+    if(el.nodeType===3)return el.textContent.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    if(el.nodeType!==1)return '';
+    if(el.tagName==='BR')return '<br>';
+    if(!/^(SPAN|A|B|I|U|STRONG|EM|SUP|SUB|P|H[2-6]|LI|TABLE|TBODY|THEAD|TR|TD|TH|UL|OL)$/.test(el.tagName))return '';
+    let s=Array.from(el.childNodes,inline).join('');
+    if(el.tagName==='SPAN'){
+      const css=Array.from(el.classList,k=>styles.get(k)||'').join(';');
+      if(/font-weight:\s*(bold|[6-9]00)/.test(css))s='<strong>'+s+'</strong>';
+      if(/font-style:\s*italic/.test(css))s='<em>'+s+'</em>';
+      if(/text-decoration:\s*underline/.test(css))s='<u>'+s+'</u>';
+      if(/vertical-align:super/.test(css))s='<sup>'+s+'</sup>';
+      if(/vertical-align:sub\b/.test(css))s='<sub>'+s+'</sub>';
+      return s;
     }
-    $('syncStatus').textContent='Edición consultada a las '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+' h';
-  } catch(e) {
-    $('syncStatus').textContent='Sin conexión con la fuente. Se muestra la última copia disponible.';
-  } finally {clearTimeout(timeout);busy=false}
+    if(el.tagName==='A'){
+      try{
+        let u=new URL(el.getAttribute('href'));
+        if(u.hostname==='www.google.com'&&u.pathname==='/url')u=new URL(u.searchParams.get('q')||u.searchParams.get('url'));
+        if(/^https?:$/.test(u.protocol))return '<a href="'+u.href.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">'+s+'</a>';
+      }catch{}
+      return s;
+    }
+    if(el.tagName==='P'&&!el.textContent.trim())return '<p class="blank"><br></p>';
+    const tag=({B:'strong',I:'em'})[el.tagName]||el.tagName.toLowerCase();
+    const start=tag==='ol'&&/^\d+$/.test(el.getAttribute('start'))?' start="'+el.getAttribute('start')+'"':'';
+    return '<'+tag+start+'>'+s+'</'+tag+'>';
+  }
+  const chapters=[];
+  for(const el of root.children){
+    if(el.tagName==='H1'&&el.textContent.trim())chapters.push({title:el.textContent.trim(),html:''});
+    else if(chapters.length)chapters.at(-1).html+=inline(el);
+  }
+  if(!chapters.length||!chapters.some(c=>plain(c.html).trim()))throw Error('Sin capítulos');
+  return {chapters};
+}
+let previous='',busy=false,live=false,lastBackup=0;
+async function getJSON(url){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+  try{
+    const r=await fetch(url+'?v='+Date.now(),{credentials:'omit',cache:'no-store',signal:controller.signal});
+    if(!r.ok)throw Error('Sin respuesta');
+    return await r.json();
+  }finally{clearTimeout(timer)}
+}
+function applyEdition(payload){
+  const signature=JSON.stringify(payload.chapters);
+  if(signature!==previous){
+    acceptDriveContent(payload);
+    previous=signature;
+  }
+}
+async function syncDrive(){
+  if(busy||document.hidden)return;
+  busy=true;
+  try{
+    applyEdition(fromDocs((await getJSON(liveURL)).html));
+    live=true;
+    $('syncStatus').textContent='Google Docs · Sincronizado a las '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' h';
+  }catch{
+    if(!live&&Date.now()-lastBackup>300000){
+      lastBackup=Date.now();
+      try{applyEdition(await getJSON(sourceURL))}catch{}
+    }
+    $('syncStatus').textContent='Mostrando la última copia disponible. Reconectando…';
+  }finally{busy=false}
 }
 render();
 syncDrive();
-setInterval(syncDrive,300000);
+setInterval(syncDrive,10000);
 document.addEventListener('visibilitychange',syncDrive);
 window.addEventListener('online',syncDrive);
 </script></body></html>

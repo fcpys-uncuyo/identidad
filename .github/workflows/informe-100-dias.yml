@@ -1,0 +1,32 @@
+name: Actualizar informe de 100 días
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3-59/15 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/informe-100-dias.yml'
+      - 'informe-100-dias/sync.py'
+permissions:
+  contents: write
+concurrency:
+  group: informe-100-dias
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer el documento maestro y actualizar el libro
+        working-directory: informe-100-dias
+        run: |
+          test -f sync.py || exit 0
+          python3 sync.py
+          git add -- contenido.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Actualizar contenido de los 100 días desde Google Docs'
+            git push origin HEAD:main
+          fi

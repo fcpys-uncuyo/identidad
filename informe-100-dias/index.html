@@ -24,6 +24,14 @@ main>#tools,main>footer{font-size:15px}
 article h2{scroll-margin-top:85px}
 .chapter-meta #chlabel{font:700 clamp(1.4rem,3vw,2rem)/1.16 system-ui,sans-serif;letter-spacing:-.025em;color:var(--ink);text-transform:none;font-variant-caps:normal}
 .chapter-meta{margin-bottom:1.4rem}
+article a[data-media]{color:var(--ink);text-decoration:underline solid var(--orange) 1.5px;text-underline-offset:4px;cursor:pointer;font-size:inherit}
+article a[data-media]:hover{color:var(--orange)}
+article a[data-media]::after{content:"";display:inline-block;width:.88em;height:.88em;margin-left:.22em;vertical-align:-.04em;background:var(--orange);clip-path:polygon(14% 4%,93% 50%,14% 96%)}
+article a[data-media=post]::after{clip-path:none;border-radius:28%;background:radial-gradient(circle,transparent 23%,var(--orange) 25% 37%,transparent 39%),radial-gradient(circle at 76% 23%,var(--orange) 8%,transparent 10%);border:2px solid var(--orange)}
+#reference{width:min(465px,96vw);padding:16px;max-height:94dvh}
+#reference h2{margin:2px 76px 12px 0;font-size:17px;line-height:1.25}
+#referencebody iframe{display:block;margin:0 auto 10px;height:min(65dvh,620px);background:white;border-radius:5px}
+#referencebody>a{display:block;padding:7px;text-align:center;color:var(--ink);text-underline-offset:4px}
 </style></head><body data-theme="light"><header><button id="menu" aria-label="Abrir índice">☰</button><div class="brand"><span>FCPyS · UNCUYO</span> INFORME DE GESTIÓN</div><div class="spacer"></div><button id="settings" title="Ajustes de lectura">Aa</button><div class="progress" id="progress"></div></header><div id="layout"><aside id="sidebar"><input id="search" type="search" placeholder="Buscar en el informe" aria-label="Buscar en el informe"><div id="results"></div><h2>Índice temático</h2><nav id="toc"></nav><small id="syncStatus" hidden style="color:var(--muted);margin:1.5em 0" role="status"></small></aside><main><div class="cover"><div class="eyebrow">Facultad de Ciencias Políticas y Sociales</div><h1>Primeros<br>100 días<br>de gestión</h1><div class="subtitle">Universidad Nacional de Cuyo</div></div><div class="chapter-meta"><span id="chlabel"></span><span id="chcount"></span></div><article id="content" spellcheck="false"></article><footer><button id="prev">← Anterior</button><button id="next">Siguiente →</button></footer></main></div>
 <dialog id="prefs"><button class="close" data-close="prefs">Cerrar</button><h2>Lectura</h2><label>Tamaño del texto <input id="size" type="range" min="15" max="28" value="19"></label><label>Interlineado <input id="line" type="range" min="1.3" max="2" step=".05" value="1.65"></label><label>Ancho de lectura <input id="width" type="range" min="48" max="95" value="72"></label><label>Aspecto <select id="theme"><option value="light">Claro</option><option value="sepia">Sepia</option><option value="dark">Oscuro</option></select></label></dialog>
 <dialog id="reference"><button class="close" data-close="reference">Cerrar</button><h2>Referencia documental</h2><div id="referencebody"></div></dialog>
@@ -53,12 +61,54 @@ function toc(){
   $('prev').disabled=i===0;$('next').disabled=i===state.chapters.length-1;
 }
 function styleCaps(){art.querySelectorAll('h2,h3,h4').forEach(h=>{const letters=h.textContent.match(/\p{L}/gu)||[];const upper=letters.filter(c=>c===c.toLocaleUpperCase('es')&&c!==c.toLocaleLowerCase('es')).length;h.classList.toggle('caps-heading',letters.length>0&&upper/letters.length>=.8)})}
-function render(){art.innerHTML=clean(state.chapters[i].html);normalizeLists();styleCaps();toc()}
+function render(){art.innerHTML=clean(state.chapters[i].html);normalizeLists();styleCaps();markPosts();toc()}
 function go(j){if(j<0||j>=state.chapters.length)return;i=j;render();$('sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'instant'})}
 $('menu').onclick=()=>$('sidebar').classList.toggle('open');$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);$('settings').onclick=()=>$('prefs').showModal();document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
 function plain(h){return new DOMParser().parseFromString(h,'text/html').body.textContent}function norm(s){return s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase()}
 $('search').oninput=()=>{let q=norm($('search').value.trim()),r=$('results');r.replaceChildren();if(!q)return;state.chapters.forEach((c,j)=>{let t=plain(c.html),k=norm(t).indexOf(q);if(k>=0||norm(c.title).includes(q)){let b=document.createElement('button');b.textContent=c.title+' — '+t.slice(Math.max(0,k-25),Math.max(0,k)+90);b.onclick=()=>{go(j);let p=[...art.querySelectorAll('p,h2,h3,h4')].find(x=>norm(x.textContent).includes(q));p?.scrollIntoView({behavior:'smooth',block:'center'})};r.append(b)}});if(!r.children.length)r.textContent='Sin resultados'};
-function showRef(a){let u;try{u=new URL(a.href);if(!['https:','http:'].includes(u.protocol))return}catch{return}let b=$('referencebody');b.replaceChildren();let p=document.createElement('p');p.textContent=a.textContent+' · '+u.hostname;b.append(p);let insta=/(^|\.)instagram\.com$/.test(u.hostname)&&/^\/(p|reel|tv)\/[\w-]+\/?/.test(u.pathname);if(insta){let f=document.createElement('iframe');f.title='Publicación de Instagram';f.src='https://www.instagram.com'+u.pathname.replace(/\/$/,'')+'/embed/';f.loading='lazy';b.append(f);let note=document.createElement('p');note.textContent='La publicación debe ser pública y permitir la inserción. Si no carga, usá el enlace original.';b.append(note)}else{let note=document.createElement('p');note.textContent='Referencia al recurso original.';b.append(note)}let link=document.createElement('a');link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Abrir fuente original ↗';b.append(link);$('reference').showModal()}
+const postNames=new Map([["DgiunrRpoSJ","Examen de ingreso a la TUGAIP"],["DfFQ9-4RD3z","Sociología y estudiantes del Departamento de Aplicación Docente"],["DdlyymMpkQh","Profesionales debaten la responsabilidad penal juvenil"],["DggIpijJCmX","Lanzamiento de la convocatoria Azucena Reyes"],["DfXP66BRazK","¿Cómo podría explicar? · Primer capítulo"],["DfnhuExx3rn","Entrevista a Oscar Oszlak"],["Dg8EFGeNgVd","Doctorado Honoris Causa a Mauricio López"],["Dgf80twpbVl","Muestra fotográfica Anatomía Intangible"],["DekqhaKJ4Kd","Marcha por el financiamiento universitario"],["De2ThuDtPaA","Elecciones en Brasil · El balotaje"],["DfXNHvtRSLt","Victoria Montenegro presenta «Hasta ser Victoria»"],["DecUKRCzABe","Facultad Abierta en Bellas Artes"],["De1sQVPPBL2","Facultad Abierta en el Liceo Alfredo Bufano"],["Deuxe5oPTSQ","Visita de la escuela Atilio Anastasi"],["DfFOuc1zn4q","Cómo tramitar la Libreta Universitaria"],["DfS9YC6Rp3b","Convocatoria Macacha Güemes"],["DgP-rT2Tu9E","Proyectos finales de Práctica I · TUGPP"],["DfXStamRm7z","Nuevo número de Millcayac"],["DfDed1-ROQW","Presentación de Radio Escuela y Plataforma de Streaming"],["Dfpb29AoVN-","Programación 2026 de Radio Abierta"],["DefFsx4TN_O","Semana de Salud Mental · Taller de Comunicación en Mapa"],["Dg73oFARavu","Invitación al encuentro de egresadas y egresados"],["Dg0cVYRTl4P","Curso vocacional del Ingreso 2027"]]);
+function instagram(a){
+  const u=new URL(a.href);
+  if(!/^(?:www\.|m\.)?instagram\.com$/i.test(u.hostname))return null;
+  return u.pathname.match(/^\/(?:[\w.]+\/)?(reel|p|tv)\/([\w-]+)\/?$/);
+}
+function markPosts(){
+  let last;
+  for(const a of art.querySelectorAll('a[href]')){
+    const m=instagram(a);if(!m)continue;
+    if(last&&last.href===a.href&&last.closest('p,li')===a.closest('p,li')){
+      const r=document.createRange();r.setStartAfter(last);r.setEndBefore(a);
+      if(!r.toString().trim()){
+        const gap=r.toString();r.deleteContents();
+        last.append(gap,...a.childNodes);a.remove();continue;
+      }
+    }
+    last=a;
+    a.dataset.media=m[1]==='p'?'post':'video';
+    a.title=(m[1]==='p'?'Ver publicación':'Ver video')+' en Instagram · '+(postNames.get(m[2])||a.textContent);
+    a.setAttribute('aria-haspopup','dialog');
+  }
+}
+function showRef(a){
+  const u=new URL(a.href);if(!/^https?:$/.test(u.protocol))return;
+  const m=instagram(a),d=$('reference'),b=$('referencebody'),h=d.querySelector('h2');
+  d.setAttribute('aria-labelledby','refTitle');h.id='refTitle';
+  h.textContent=m?(postNames.get(m[2])||a.textContent):'Referencia documental';
+  b.replaceChildren();
+  const link=document.createElement('a');
+  link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';
+  link.textContent=m?'Abrir en Instagram ↗':'Abrir fuente original ↗';
+  if(m){
+    const frame=document.createElement('iframe');
+    frame.title=h.textContent+' · Instagram';
+    frame.src='https://www.instagram.com/'+m[1]+'/'+m[2]+'/embed/';
+    frame.allow='fullscreen; encrypted-media; picture-in-picture';frame.allowFullscreen=true;
+    b.append(frame);
+  }else{
+    const p=document.createElement('p');p.textContent=a.textContent+' · '+u.hostname;b.append(p);
+  }
+  b.append(link);d.showModal();d.scrollTop=0;
+}
 art.addEventListener('click',e=>{let a=e.target.closest('a');if(a){e.preventDefault();showRef(a)}});$('reference').addEventListener('close',()=>$('referencebody').replaceChildren());
 const prefs={size:'--fs',line:'--lh',width:'--measure'};for(let k in prefs)$(k).oninput=e=>{document.documentElement.style.setProperty(prefs[k],e.target.value+(k==='size'?'px':k==='width'?'ch':''));};$('theme').onchange=e=>document.body.dataset.theme=e.target.value;window.addEventListener('scroll',()=>{let m=document.documentElement.scrollHeight-innerHeight;$('progress').style.width=(m>0?scrollY/m*100:100)+'%'});
 

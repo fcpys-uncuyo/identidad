@@ -110,8 +110,14 @@ function showRef(a){
     frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';frame.allowFullscreen=true;
     const help=document.createElement('details'),summary=document.createElement('summary'),retry=document.createElement('button');
     summary.textContent=m[1]==='p'?'¿No se ve la publicación?':'¿No se reproduce el video?';
-    retry.type='button';retry.textContent='Volver a cargar aquí';
-    retry.onclick=()=>{frame.src=frame.src;help.open=false;frame.focus()};
+    retry.type='button';retry.textContent='Reintentar aquí';
+    let alternate=false;
+    retry.onclick=()=>{
+      alternate=!alternate;
+      const kind=alternate?'p':m[1];
+      frame.src='https://www.instagram.com/'+kind+'/'+m[2]+'/embed/'+(alternate?'?v=2':'');
+      help.open=false;frame.focus();
+    };
     help.append(summary,retry,link);
     b.append(frame,help);
   }else{

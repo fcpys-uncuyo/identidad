@@ -107,7 +107,7 @@ function showRef(a){
   const link=document.createElement('a');
   link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';
   link.textContent=m?'Abrir en Instagram ↗':'Abrir fuente original ↗';
-  const localMedia=new Map([['De2ThuDtPaA','brasil.mp4']]);
+  const localMedia=new Map([['De2ThuDtPaA','brasil.mp4'],['DfFQ9-4RD3z','sociologia.mp4']]);
   const file=m&&localMedia.get(m[2]);
   d.classList.toggle('wideMedia',!!file);
   if(file){
@@ -116,7 +116,7 @@ function showRef(a){
     v.setAttribute('aria-label',h.textContent);
     v.src='https://fcpys-uncuyo.github.io/informe-100-dias-medios/'+file;
     credit.className='credit';
-    credit.append(document.createTextNode(file==='brasil.mp4'?'FCPyS · SICAP':'FCPyS · Sociología'));
+    credit.append(document.createTextNode(file==='brasil.mp4'?'FCPyS · SICAP':'FCPyS · Sociología · @adri_hv05'));
     link.textContent='Publicación original ↗';credit.append(link);
     v.addEventListener('error',()=>{
       if(!v.isConnected)return;

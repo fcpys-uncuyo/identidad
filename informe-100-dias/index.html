@@ -98,7 +98,7 @@ function markPosts(){
     a.setAttribute('aria-haspopup','dialog');
   }
 }
-function showRef(a){
+function showRef(a,reel=false){
   const u=new URL(a.href);if(!/^https?:$/.test(u.protocol))return;
   const m=instagram(a),d=$('reference'),b=$('referencebody'),h=d.querySelector('h2');
   d.setAttribute('aria-labelledby','refTitle');h.id='refTitle';
@@ -110,6 +110,31 @@ function showRef(a){
   const localMedia=new Map([['De2ThuDtPaA','brasil.mp4'],['DfFQ9-4RD3z','sociologia.mp4']]);
   const file=m&&localMedia.get(m[2]);
   d.classList.toggle('wideMedia',!!file);
+  if(m && m[2]==='Dg8EFGeNgVd'){
+    const toggle=document.createElement('button');
+    toggle.type='button';
+    toggle.textContent=reel?'Ver documental de YouTube':'Ver reel de Instagram';
+    toggle.onclick=()=>{showRef(a,!reel);d.querySelector('.close').focus()};
+    if(!reel){
+      h.textContent='Seguimos buscando a Mauricio López';
+      d.classList.add('wideMedia');
+      const player=document.createElement('iframe');
+      player.title=h.textContent+' · Documental';
+      player.src='https://www.youtube-nocookie.com/embed/kkEDgnkNbmQ?start=20&playsinline=1&rel=0';
+      player.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen=true;
+      player.referrerPolicy='strict-origin-when-cross-origin';
+      player.style.cssText='width:100%;height:auto;aspect-ratio:16/9;border:0;clear:both;max-width:none';
+      link.href='https://www.youtube.com/watch?v=kkEDgnkNbmQ&t=20s';
+      link.textContent='Abrir en YouTube ↗';
+      const row=document.createElement('div');
+      row.className='credit';row.append(toggle,link);
+      b.append(player,row);
+      if(!d.open)d.showModal();
+      d.scrollTop=0;return;
+    }
+    b.append(toggle);
+  }
   if(file){
     const v=document.createElement('video'),credit=document.createElement('div');
     v.controls=true;v.playsInline=true;v.preload='metadata';
@@ -145,7 +170,7 @@ function showRef(a){
   }else{
     const p=document.createElement('p');p.textContent=a.textContent+' · '+u.hostname;b.append(p);
   }
-  if(!m)b.append(link);d.showModal();d.scrollTop=0;
+  if(!m)b.append(link);if(!d.open)d.showModal();d.scrollTop=0;
 }
 art.addEventListener('click',e=>{let a=e.target.closest('a');if(a){e.preventDefault();showRef(a)}});$('reference').addEventListener('close',()=>$('referencebody').replaceChildren());
 const prefs={size:'--fs',line:'--lh',width:'--measure'};for(let k in prefs)$(k).oninput=e=>{document.documentElement.style.setProperty(prefs[k],e.target.value+(k==='size'?'px':k==='width'?'ch':''));};$('theme').onchange=e=>document.body.dataset.theme=e.target.value;window.addEventListener('scroll',()=>{let m=document.documentElement.scrollHeight-innerHeight;$('progress').style.width=(m>0?scrollY/m*100:100)+'%'});

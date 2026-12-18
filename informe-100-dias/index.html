@@ -39,7 +39,8 @@ article a[data-media=post]::after{clip-path:none;border-radius:28%;background:ra
 body:has(#reference[open]){overflow:hidden}
 #reference.wideMedia{width:min(920px,96vw,calc(131dvh - 120px));min-width:min(320px,94vw)}
 #referencebody video{display:block;clear:both;width:100%;aspect-ratio:16/9;max-height:70dvh;background:#000;border-radius:5px}
-#referencebody .credit{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding-top:10px}
+#referencebody video.portrait{aspect-ratio:9/16;width:min(100%,39.375dvh);margin:auto;object-fit:contain}
+#referencebody .credit{overflow-wrap:anywhere;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding-top:10px}
 #referencebody .credit a{color:inherit}
 </style></head><body data-theme="light"><header><button id="menu" aria-label="Abrir índice">☰</button><div class="brand"><span>FCPyS · UNCUYO</span> INFORME DE GESTIÓN</div><div class="spacer"></div><button id="settings" title="Ajustes de lectura">Aa</button><div class="progress" id="progress"></div></header><div id="layout"><aside id="sidebar"><input id="search" type="search" placeholder="Buscar en el informe" aria-label="Buscar en el informe"><div id="results"></div><h2>Índice temático</h2><nav id="toc"></nav><small id="syncStatus" hidden style="color:var(--muted);margin:1.5em 0" role="status"></small></aside><main><div class="cover"><div class="eyebrow">Facultad de Ciencias Políticas y Sociales</div><h1>Primeros<br>100 días<br>de gestión</h1><div class="subtitle">Universidad Nacional de Cuyo</div></div><div class="chapter-meta"><span id="chlabel"></span><span id="chcount"></span></div><article id="content" spellcheck="false"></article><footer><button id="prev">← Anterior</button><button id="next">Siguiente →</button></footer></main></div>
 <dialog id="prefs"><button class="close" data-close="prefs">Cerrar</button><h2>Lectura</h2><label>Tamaño del texto <input id="size" type="range" min="15" max="28" value="19"></label><label>Interlineado <input id="line" type="range" min="1.3" max="2" step=".05" value="1.65"></label><label>Ancho de lectura <input id="width" type="range" min="48" max="95" value="72"></label><label>Aspecto <select id="theme"><option value="light">Claro</option><option value="sepia">Sepia</option><option value="dark">Oscuro</option></select></label></dialog>
@@ -107,9 +108,19 @@ function showRef(a,reel=false){
   const link=document.createElement('a');
   link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';
   link.textContent=m?'Abrir en Instagram ↗':'Abrir fuente original ↗';
-  const localMedia=new Map([['De2ThuDtPaA','brasil.mp4'],['DfFQ9-4RD3z','sociologia.mp4']]);
-  const file=m&&localMedia.get(m[2]);
-  d.classList.toggle('wideMedia',!!file);
+  const localMedia=new Map([
+    ["De2ThuDtPaA",["brasil.mp4","FCPyS · SICAP"]],
+    ["DfFQ9-4RD3z",["sociologia.mp4","FCPyS · Sociología · @adri_hv05"]],
+    ["Dgf80twpbVl",["anatomia.mp4","FCPyS · @chardicesare",false]],
+    ["Deuxe5oPTSQ",["anastasi.mp4","FCPyS · @vida.universitaria.fcpys",true]],
+    ["DfXP66BRazK",["explicar.mp4","FCPyS · @posgradofcpys",false]],
+    ["DfnhuExx3rn",["oszlak.mp4","FCPyS · @fabioerreguerena",false]],
+    ["DefFsx4TN_O",["salud.mp4","FCPyS · @vida.universitaria.fcpys",true]],
+    ["DfXNHvtRSLt",["victoria.mp4","FCPyS · @derechoshumanosygenero.fcpys",false]],
+    ["DekqhaKJ4Kd",["marcha.mp4","FCPyS · @fabioerreguerena",false]]
+  ]);
+  const [file,byline,portrait]=m&&localMedia.get(m[2])||[];
+  d.classList.toggle('wideMedia',!!file&&!portrait);
   if(m && m[2]==='Dg8EFGeNgVd'){
     const toggle=document.createElement('button');
     toggle.type='button';
@@ -138,10 +149,11 @@ function showRef(a,reel=false){
   if(file){
     const v=document.createElement('video'),credit=document.createElement('div');
     v.controls=true;v.playsInline=true;v.preload='metadata';
+    if(portrait)v.className='portrait';
     v.setAttribute('aria-label',h.textContent);
     v.src='https://fcpys-uncuyo.github.io/informe-100-dias-medios/'+file;
     credit.className='credit';
-    credit.append(document.createTextNode(file==='brasil.mp4'?'FCPyS · SICAP':'FCPyS · Sociología · @adri_hv05'));
+    credit.append(document.createTextNode(byline));
     link.textContent='Publicación original ↗';credit.append(link);
     v.addEventListener('error',()=>{
       if(!v.isConnected)return;
